@@ -66,6 +66,7 @@ function App() {
           handleDeletedTask={handleDeletedTask}
           handleCompletedTask={handleCompletedTask}
           allTasks={todoList}
+          filter={filter}
           setFilter={setFilter}
           clearCompleted={clearCompleted}
         />

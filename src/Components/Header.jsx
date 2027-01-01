@@ -5,12 +5,14 @@ export default function Header({ isDarkMode, setIsDarkMode }) {
   return (
     <header className="header">
       <h1>Todo</h1>
-      <img
-        src={isDarkMode ? moon : sun}
-        alt="bg-color-toggle Icon"
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
         onClick={() => setIsDarkMode((prevState) => !prevState)}
-        className="icon"
-      />
+      >
+        <img src={isDarkMode ? moon : sun} alt="" className="icon" />
+      </button>
     </header>
   );
 }

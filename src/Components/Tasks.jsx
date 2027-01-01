@@ -6,6 +6,7 @@ export default function Tasks({
   handleDeletedTask,
   handleCompletedTask,
   allTasks,
+  filter,
   setFilter,
   clearCompleted,
 }) {
@@ -23,6 +24,7 @@ export default function Tasks({
           ))}
           <Footer
             todoList={allTasks}
+            filter={filter}
             setFilter={setFilter}
             clearCompleted={clearCompleted}
           />

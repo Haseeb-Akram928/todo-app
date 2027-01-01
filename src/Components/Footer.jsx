@@ -1,4 +1,9 @@
-export default function Footer({ todoList, setFilter, clearCompleted }) {
+export default function Footer({
+  todoList,
+  filter,
+  setFilter,
+  clearCompleted,
+}) {
   const activeTasks = todoList.filter((task) => !task.isComplete);
 
   return (
@@ -7,18 +12,34 @@ export default function Footer({ todoList, setFilter, clearCompleted }) {
         {activeTasks.length ? activeTasks.length : ""}
       </p>
       <div className="mid_btns">
-        <button className="btn" onClick={() => setFilter("all")}>
+        <button
+          type="button"
+          className="btn"
+          aria-pressed={filter === "all"}
+          onClick={() => setFilter("all")}
+        >
           All
         </button>
-        <button className="btn" onClick={() => setFilter("active")}>
+        <button
+          type="button"
+          className="btn"
+          aria-pressed={filter === "active"}
+          onClick={() => setFilter("active")}
+        >
           Active
         </button>
-        <button className="btn" onClick={() => setFilter("completed")}>
+        <button
+          type="button"
+          className="btn"
+          aria-pressed={filter === "completed"}
+          onClick={() => setFilter("completed")}
+        >
           Completed
         </button>
       </div>
       <div className="clear_comp">
         <button
+          type="button"
           className="btn"
           onClick={clearCompleted}
           disabled={!todoList.some((task) => task.isComplete)}
