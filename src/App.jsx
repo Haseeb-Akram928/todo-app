@@ -2,11 +2,17 @@ import { useState, useEffect } from "react";
 import Header from "./Components/Header";
 import Input from "./Components/Input";
 import Tasks from "./Components/Tasks";
+import {
+  loadIsDarkMode,
+  loadTasks,
+  saveIsDarkMode,
+  saveTasks,
+} from "./storage";
 import "./App.css";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [todoList, setTodoList] = useState([]);
+  const [isDarkMode, setIsDarkMode] = useState(loadIsDarkMode);
+  const [todoList, setTodoList] = useState(loadTasks);
   const [taskText, setTaskText] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -18,16 +24,24 @@ function App() {
 
   useEffect(() => {
     document.body.classList.toggle("dark", isDarkMode);
+    saveIsDarkMode(isDarkMode);
   }, [isDarkMode]);
 
+  useEffect(() => {
+    saveTasks(todoList);
+  }, [todoList]);
+
   function handleAddTask() {
-    if (taskText.trim() === "") return;
+    const task = taskText.trim();
+    if (task === "") return;
     const newTask = {
-      task: taskText,
+      task,
       id: Date.now(),
       isComplete: false,
     };
     setTodoList((prevTasks) => [...prevTasks, newTask]);
+    // The filter is hidden while the list is empty, it must not hide the first task
+    if (todoList.length === 0) setFilter("all");
     setTaskText("");
   }
 
@@ -66,6 +80,7 @@ function App() {
           handleDeletedTask={handleDeletedTask}
           handleCompletedTask={handleCompletedTask}
           allTasks={todoList}
+          filter={filter}
           setFilter={setFilter}
           clearCompleted={clearCompleted}
         />

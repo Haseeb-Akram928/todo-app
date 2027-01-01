@@ -6,13 +6,17 @@ export default function Tasks({
   handleDeletedTask,
   handleCompletedTask,
   allTasks,
+  filter,
   setFilter,
   clearCompleted,
 }) {
   return (
     <>
-      {todoList.length === 0 ? null : (
+      {allTasks.length === 0 ? null : (
         <div className="task-container">
+          {todoList.length === 0 && (
+            <p className="empty-message">No {filter} tasks</p>
+          )}
           {todoList.map((task) => (
             <Task
               key={task.id}
@@ -23,6 +27,7 @@ export default function Tasks({
           ))}
           <Footer
             todoList={allTasks}
+            filter={filter}
             setFilter={setFilter}
             clearCompleted={clearCompleted}
           />
