@@ -12,8 +12,11 @@ export default function Tasks({
 }) {
   return (
     <>
-      {todoList.length === 0 ? null : (
+      {allTasks.length === 0 ? null : (
         <div className="task-container">
+          {todoList.length === 0 && (
+            <p className="empty-message">No {filter} tasks</p>
+          )}
           {todoList.map((task) => (
             <Task
               key={task.id}

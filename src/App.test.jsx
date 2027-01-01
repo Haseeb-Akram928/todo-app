@@ -75,6 +75,25 @@ describe("filters", () => {
     expect(screen.getByText("Buy milk")).toBeInTheDocument();
     expect(screen.queryByText("Walk the dog")).not.toBeInTheDocument();
   });
+
+  it("keeps the filters available when no task matches", async () => {
+    render(<App />);
+    await addTasks("Buy milk");
+
+    await user.click(button("Completed"));
+    expect(button("All")).toBeInTheDocument();
+    expect(screen.getByText("No completed tasks")).toBeInTheDocument();
+
+    await user.click(button("All"));
+    expect(screen.getByText("Buy milk")).toBeInTheDocument();
+    expect(screen.queryByText(/^No .* tasks$/)).not.toBeInTheDocument();
+  });
+
+  it("hides the whole list when there are no tasks at all", () => {
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "All" })).toBeNull();
+    expect(screen.queryByText(/^No .* tasks$/)).toBeNull();
+  });
 });
 
 describe("theme", () => {
