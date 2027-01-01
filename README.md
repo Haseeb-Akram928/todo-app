@@ -36,7 +36,7 @@ A sleek and responsive **Todo application** built with **React**, featuring:
 
 ## ⚙️ Getting Started
 
-You need [Node.js](https://nodejs.org/) 24 and npm.
+You need [Node.js](https://nodejs.org/) 24 (24.15 or newer) and npm.
 
 ```bash
 git clone https://github.com/Haseeb-Akram928/todo-app.git
@@ -82,4 +82,5 @@ src/
 ## 📌 Good to Know
 
 Tasks are stored in the `localStorage` of your browser. They are not synced between browsers or devices, and
-clearing the site data deletes them.
+clearing the site data deletes them. Use the app in one tab at a time: a second open tab overwrites the tasks
+saved by the first.
