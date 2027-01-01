@@ -21,9 +21,10 @@ function App() {
   }, [isDarkMode]);
 
   function handleAddTask() {
-    if (taskText.trim() === "") return;
+    const task = taskText.trim();
+    if (task === "") return;
     const newTask = {
-      task: taskText,
+      task,
       id: Date.now(),
       isComplete: false,
     };

@@ -9,11 +9,12 @@ export default function Input({ taskText, setTaskText, handleAddTask }) {
         value={taskText}
         onChange={(e) => setTaskText(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && taskText.trim !== "") {
+          // Enter also confirms IME input (e.g. Japanese), which must not submit
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
             handleAddTask();
           }
         }}
-        placeholder="Creae a new todo..."
+        placeholder="Create a new todo..."
       />
     </div>
   );

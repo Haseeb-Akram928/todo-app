@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
@@ -27,6 +27,28 @@ describe("tasks", () => {
 
     expect(screen.getByText("Buy milk")).toBeInTheDocument();
     expect(newTodo()).toHaveValue("");
+  });
+
+  it("trims the text and ignores a blank task", async () => {
+    render(<App />);
+    await addTasks("   ");
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+
+    await user.clear(newTodo());
+    await addTasks("  Buy milk  ");
+    // getByText ignores surrounding spaces, so compare the exact text
+    expect(screen.getByText("Buy milk").textContent).toBe("Buy milk");
+  });
+
+  it("does not add a task while an IME composition is confirmed", async () => {
+    render(<App />);
+    await user.type(newTodo(), "にほん");
+
+    fireEvent.keyDown(newTodo(), { key: "Enter", isComposing: true });
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+
+    fireEvent.keyDown(newTodo(), { key: "Enter" });
+    expect(screen.getByText("にほん")).toBeInTheDocument();
   });
 
   it("completes and deletes a task with the keyboard only", async () => {
