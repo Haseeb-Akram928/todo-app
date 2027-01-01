@@ -198,9 +198,28 @@ body {
   font-weight: 700;
 }
 
+.btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
 .mid-btns {
   display: flex;
   gap: 0.5rem;
+}
+
+/* One row does not fit on phones, so the filters move to a second row */
+@media (max-width: 540px) {
+  .footer {
+    flex-wrap: wrap;
+  }
+
+  .mid-btns {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 1rem;
+  }
 }
 
 /* Dark Mode Body Background */
@@ -246,7 +265,7 @@ body.dark .btn {
   color: #777a92;
 }
 
-body.dark .btn:hover {
+body.dark .btn:hover:not(:disabled) {
   color: #fafafa;
 }
 

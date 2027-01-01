@@ -81,6 +81,18 @@ describe("tasks", () => {
 });
 
 describe("filters", () => {
+  it("counts the tasks that are left", async () => {
+    render(<App />);
+    await addTasks("Buy milk", "Walk the dog");
+    expect(screen.getByText("2 items left")).toBeInTheDocument();
+
+    await user.click(checkbox("Buy milk"));
+    expect(screen.getByText("1 item left")).toBeInTheDocument();
+
+    await user.click(checkbox("Walk the dog"));
+    expect(screen.getByText("0 items left")).toBeInTheDocument();
+  });
+
   it("shows the matching tasks and marks the selected filter", async () => {
     render(<App />);
     await addTasks("Buy milk", "Walk the dog");

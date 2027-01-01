@@ -8,10 +8,10 @@ export default function Footer({
 
   return (
     <footer className="footer">
-      <p className="total_length">
-        {activeTasks.length ? activeTasks.length : ""}
+      <p className="total_length" role="status">
+        {activeTasks.length} {activeTasks.length === 1 ? "item" : "items"} left
       </p>
-      <div className="mid_btns">
+      <div className="mid-btns">
         <button
           type="button"
           className="btn"
@@ -44,7 +44,7 @@ export default function Footer({
           onClick={clearCompleted}
           disabled={!todoList.some((task) => task.isComplete)}
         >
-          Clear Complete
+          Clear Completed
         </button>
       </div>
     </footer>
