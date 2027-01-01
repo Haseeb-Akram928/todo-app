@@ -128,6 +128,18 @@ describe("filters", () => {
     expect(screen.queryByText(/^No .* tasks$/)).not.toBeInTheDocument();
   });
 
+  it("shows a new task after the last completed one is cleared", async () => {
+    render(<App />);
+    await addTasks("Buy milk");
+    await user.click(checkbox("Buy milk"));
+    await user.click(button("Completed"));
+    await user.click(button(/^clear/i));
+    await addTasks("Walk the dog");
+
+    expect(screen.getByText("Walk the dog")).toBeInTheDocument();
+    expect(button("All")).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("hides the whole list when there are no tasks at all", () => {
     render(<App />);
     expect(screen.queryByRole("button", { name: "All" })).toBeNull();

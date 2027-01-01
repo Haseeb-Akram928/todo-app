@@ -40,6 +40,8 @@ function App() {
       isComplete: false,
     };
     setTodoList((prevTasks) => [...prevTasks, newTask]);
+    // The filter is hidden while the list is empty, it must not hide the first task
+    if (todoList.length === 0) setFilter("all");
     setTaskText("");
   }
 
