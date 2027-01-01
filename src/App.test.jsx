@@ -1,12 +1,17 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 let user;
 
 beforeEach(() => {
+  localStorage.clear();
   user = userEvent.setup();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 const newTodo = () => screen.getByRole("textbox", { name: "New todo" });
@@ -140,5 +145,80 @@ describe("theme", () => {
 
     await user.click(button("Switch to light mode"));
     expect(document.body).not.toHaveClass("dark");
+  });
+});
+
+describe("saved data", () => {
+  it("restores the tasks and the theme after a reload", async () => {
+    const { unmount } = render(<App />);
+    await addTasks("Buy milk", "Walk the dog");
+    await user.click(checkbox("Buy milk"));
+    await user.click(button("Switch to dark mode"));
+    unmount();
+    document.body.className = "";
+
+    render(<App />);
+    expect(checkbox("Buy milk")).toBeChecked();
+    expect(checkbox("Walk the dog")).not.toBeChecked();
+    expect(document.body).toHaveClass("dark");
+
+    await user.click(button("Delete Buy milk"));
+    expect(screen.queryByText("Buy milk")).not.toBeInTheDocument();
+    expect(screen.getByText("Walk the dog")).toBeInTheDocument();
+  });
+
+  it.each(["{not json", "null", "42", '{"task":"Buy milk"}', ""])(
+    "starts empty when the saved value is %j",
+    async (value) => {
+      localStorage.setItem("todo-app.tasks", value);
+      localStorage.setItem("todo-app.theme", value);
+      render(<App />);
+
+      expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+      expect(document.body).not.toHaveClass("dark");
+      await addTasks("Walk the dog");
+      expect(checkbox("Walk the dog")).toBeInTheDocument();
+    }
+  );
+
+  it("keeps the valid tasks and skips the broken ones", async () => {
+    localStorage.setItem(
+      "todo-app.tasks",
+      JSON.stringify([
+        null,
+        "text",
+        { id: 1, task: { nested: true }, isComplete: false },
+        { id: 1, task: "No status" },
+        { id: 1, task: "Buy milk", isComplete: false },
+        { id: 1, task: "Walk the dog", isComplete: false },
+      ])
+    );
+    render(<App />);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+
+    await user.click(checkbox("Buy milk"));
+    expect(checkbox("Walk the dog")).not.toBeChecked();
+  });
+
+  it("still works when localStorage is not available", async () => {
+    vi.spyOn(globalThis, "localStorage", "get").mockImplementation(() => {
+      throw new DOMException("Access denied", "SecurityError");
+    });
+    render(<App />);
+    await addTasks("Buy milk");
+    await user.click(button("Switch to dark mode"));
+
+    expect(checkbox("Buy milk")).toBeInTheDocument();
+    expect(document.body).toHaveClass("dark");
+  });
+
+  it("still works when the storage is full", async () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Full", "QuotaExceededError");
+    });
+    render(<App />);
+    await addTasks("Buy milk");
+
+    expect(checkbox("Buy milk")).toBeInTheDocument();
   });
 });

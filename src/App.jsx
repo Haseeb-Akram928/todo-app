@@ -2,11 +2,17 @@ import { useState, useEffect } from "react";
 import Header from "./Components/Header";
 import Input from "./Components/Input";
 import Tasks from "./Components/Tasks";
+import {
+  loadIsDarkMode,
+  loadTasks,
+  saveIsDarkMode,
+  saveTasks,
+} from "./storage";
 import "./App.css";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [todoList, setTodoList] = useState([]);
+  const [isDarkMode, setIsDarkMode] = useState(loadIsDarkMode);
+  const [todoList, setTodoList] = useState(loadTasks);
   const [taskText, setTaskText] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -18,7 +24,12 @@ function App() {
 
   useEffect(() => {
     document.body.classList.toggle("dark", isDarkMode);
+    saveIsDarkMode(isDarkMode);
   }, [isDarkMode]);
+
+  useEffect(() => {
+    saveTasks(todoList);
+  }, [todoList]);
 
   function handleAddTask() {
     const task = taskText.trim();
