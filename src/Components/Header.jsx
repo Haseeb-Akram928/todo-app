@@ -1,5 +1,5 @@
-import sun from "../../public/icon-sun.svg";
-import moon from "../../public/icon-moon.svg";
+import sun from "../assets/images/icon-sun.svg";
+import moon from "../assets/images/icon-moon.svg";
 
 export default function Header({ isDarkMode, setIsDarkMode }) {
   return (

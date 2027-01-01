@@ -1,6 +1,6 @@
-import circle from "../../public/circle.svg";
-import cross from "../../public/icon-cross.svg";
-import check from "../../public/icon-check.svg";
+import circle from "../assets/images/circle.svg";
+import cross from "../assets/images/icon-cross.svg";
+import check from "../assets/images/icon-check.svg";
 export default function Task({
   task,
   id,

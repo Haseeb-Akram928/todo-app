@@ -1,4 +1,4 @@
-import circle from "../../public/circle.svg";
+import circle from "../assets/images/circle.svg";
 export default function Input({ taskText, setTaskText, handleAddTask }) {
   return (
     <div className="input-container">
